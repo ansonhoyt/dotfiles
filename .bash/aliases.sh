@@ -5,6 +5,10 @@ alias grep='grep --color=auto'
 # Launch VLC, or open files in it
 alias vlc='open -a VLC'
 
+# Run Ladybird in the current terminal pane
+alias ladybird='/Applications/Ladybird.app/Contents/MacOS/Ladybird --headless=terminal --device-pixel-ratio 2'
+alias lb='ladybird'
+
 # Lock screen (macOS)
 test "$(uname)" == 'Darwin' && alias lock='pmset displaysleepnow'
 
