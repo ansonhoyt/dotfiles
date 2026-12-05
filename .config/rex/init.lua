@@ -19,6 +19,14 @@ for _, program in ipairs({ "lazygit", "lazydocker", "htop", "top", "btop", "yazi
   })
 end
 
+-- Until OpenCode reports its session ID, reopen the latest session in the saved directory.
+rex.set("resume.trust.opencode-latest", {
+  command = { { "opencode", "opencode.exe" } },
+  flags = { ["--continue"] = "drop", ["-c"] = "drop" },
+  run = { "opencode", "--continue" },
+  detect = true,
+})
+
 -- Rex sees the mise/npm Hunk process as hunk.cjs; ~/bin/hunk.cjs delegates to hunk.
 local hunk = { "hunk", "hunk.cjs" }
 local hunk_commands = {
