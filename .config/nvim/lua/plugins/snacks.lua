@@ -9,6 +9,6 @@ return {
     notifier = { enabled = true }, -- replaces vim.notify with non-blocking corner toasts + history (pairs with cmdheight=0)
   },
   keys = {
-    { "<leader>bd", function() Snacks.bufdelete() end, desc = "Delete Buffer" },
+    { "<leader>bd", function() require("snacks").bufdelete() end, desc = "Delete Buffer" },
   },
 }
