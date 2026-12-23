@@ -4,7 +4,9 @@ return {
   ---@module "auto-session"
   ---@type AutoSession.Config
   opts = {
-    suppressed_dirs = { "~/", "~/Downloads", "/tmp" },
+    suppressed_dirs = require("config.resume").suppressed_dirs,
+    -- An explicit -S checkpoint has already restored this pane before VimEnter.
+    auto_restore = not require("config.resume").restoring,
     -- Close neo-tree before saving the session. Deliberately NOT
     -- pre_save_cmds = { "Neotree close" }: that runs the Neotree user command
     -- inside vim.wait() and hangs :qa.

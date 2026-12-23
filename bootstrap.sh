@@ -6,6 +6,16 @@ set -e -o pipefail  # Exit on error, including failures early in a pipeline
 # Relative paths below (stow ., .claude/settings.json) need the repo root
 cd "$(dirname "$0")" || exit
 
+source .bash/fns/status.sh
+bootstrap_finished() {
+  local rc=$?
+  if (( rc == 0 )); then rc=$bundle_status; fi
+  _program_finished bootstrap "$rc"
+}
+bundle_status=0
+trap bootstrap_finished EXIT
+_program_status bootstrap working
+
 echo "Setting up dotfiles..."
 echo ""
 
@@ -66,7 +76,10 @@ stow --verbose --restow .
 
 # Install Homebrew packages
 echo "Installing Homebrew packages..."
-brew bundle --global || echo "🔥 bundle failed, so will need re-run.... Continuing with remaining steps."
+brew bundle --global || {
+  bundle_status=1
+  echo "🔥 bundle failed, so will need re-run.... Continuing with remaining steps."
+}
 
 # Generate completions not supplied by the Homebrew packages (op, container).
 echo "Generating shell completions..."

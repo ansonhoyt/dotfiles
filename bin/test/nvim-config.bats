@@ -10,6 +10,11 @@ setup() {
   [ "$status" -eq 0 ]
 }
 
+@test "Neovim reports a signed checkpoint and restores its split in a fresh TUI" {
+  run nvim --headless -u NONE -i NONE -l "$BATS_TEST_DIRNAME/nvim-resume.lua" "$BATS_TEST_TMPDIR"
+  [ "$status" -eq 0 ]
+}
+
 @test "Neovim organizes Python imports before formatting" {
   run nvim --headless -u NONE -i NONE -l "$BATS_TEST_DIRNAME/nvim-config.lua" python
   [ "$status" -eq 0 ]

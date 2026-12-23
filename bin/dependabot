@@ -160,7 +160,9 @@ jq_filter+=' | [.repository.full_name, ({"critical":1,"high":2,"medium":3,"low":
 url="/orgs/$org/dependabot/alerts?$params"
 tmpout=$(mktemp)
 tmperr=$(mktemp)
-trap 'rm -f "$tmpout" "$tmperr"' EXIT
+source "$(dirname "${BASH_SOURCE[0]}")/../.bash/fns/status.sh"
+trap '_program_finished dependabot "$?"; rm -f "$tmpout" "$tmperr"' EXIT
+_program_status dependabot working
 
 if ! gum spin --spinner dot --title "Fetching alerts from $org..." -- \
   sh -c 'gh api --paginate "$1" --jq "$2" > "$3" 2> "$4"' _ "$url" "$jq_filter" "$tmpout" "$tmperr"; then
@@ -238,6 +240,9 @@ print_repo() {
 
 # --- Format output ---
 
+# The results are ready even if the pager stays open.
+_program_status dependabot 'done'
+trap 'rm -f "$tmpout" "$tmperr"' EXIT
 {
   printf '%s\n' "$header"
 

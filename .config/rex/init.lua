@@ -1,5 +1,10 @@
 -- Relaunch these commands in their saved working directories after a server restart.
--- Neovim's auto-session plugin restores the project's last saved session.
+-- Prefer OSC 7577 checkpoints. -S executes Vimscript; trust only our private directory.
+rex.set("resume.trust.nvim-checkpoint", {
+  command = { "nvim", "-S", rex.match.under("~/.local/share/nvim/sessions/rex") },
+})
+
+-- Fallback: auto-session restores the project's last saved session.
 rex.set("resume.trust.nvim", {
   command = { "nvim" },
   detect = true,
