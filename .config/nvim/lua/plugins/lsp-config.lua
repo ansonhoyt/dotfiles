@@ -12,7 +12,6 @@ return {
         "lua_ls", -- Lua
         "ts_ls", -- TypeScript/JavaScript
         "eslint", -- JavaScript/TypeScript linting
-        "ruff", -- Python linter + formatter LSP (replaces black, isort, flake8, pylint)
         "jsonls", -- JSON
         "tombi", -- TOML
         "terraformls", -- Terraform (HashiCorp terraform-ls)
@@ -61,7 +60,7 @@ return {
         }
       }
 
-      -- ty: Python type checker, installed by mise (not Mason) so the CLI matches
+      -- Python: ty and ruff come from mise (not Mason) so Neovim and the CLI match
       vim.lsp.config.ty = {
         settings = {
           ty = {
@@ -73,7 +72,7 @@ return {
         }
       }
 
-      -- Ruff: linter + formatter. Disable hover so ty handles it.
+      -- ruff: linter + formatter. Disable hover so ty handles it.
       vim.lsp.config.ruff = {
         on_attach = function(client, _)
           client.server_capabilities.hoverProvider = false
