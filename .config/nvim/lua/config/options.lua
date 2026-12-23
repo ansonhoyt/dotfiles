@@ -1,9 +1,11 @@
 -- Neovim options and settings
 -- See :help vim.opt
 
--- Disable netrw (neo-tree replaces it; prevents E95 buffer conflict on `nvim .`)
+-- Disable built-in directory browsers so neo-tree handles `nvim .`
+-- (netrw, plus the dir plugin new in Neovim 0.13)
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
+vim.g.loaded_nvim_dir_plugin = 1
 
 -- Editor behavior
 vim.opt.expandtab = true      -- Use spaces instead of tabs
@@ -29,12 +31,12 @@ vim.opt.cursorline = true     -- Highlight current line
 vim.opt.signcolumn = "yes"    -- Always show sign column (prevents text shifting)
 vim.opt.updatetime = 250      -- Faster LSP/plugin updates (default 4000ms)
 vim.opt.cmdheight = 0         -- Hide command line when not in use
--- cmdheight=0 has no row for messages, so long/multiline ones escalate to a
--- blocking hit-enter prompt. In a backgrounded instance that prompt never gets
--- answered -> main loop parks in wait_return while timers keep allocating ->
--- unbounded LuaJIT heap growth (multi-GB). Drop hit-enter for a brief,
--- dismissible pause; history:500 keeps everything readable via :messages.
-vim.opt.messagesopt = "wait:1500,history:500"
+-- ui2 (experimental, see :help ui2) shows messages in a corner window instead of
+-- a blocking hit-enter prompt, which cmdheight=0 otherwise triggers easily.
+-- Unanswered prompts in backgrounded instances used to feed multi-GB heap growth.
+-- g< reopens recent messages; :messages has the full history.
+vim.opt.messagesopt = "hit-enter,history:500,progress:c,timeout:4000"
+require("vim._core.ui2").enable({ msg = { targets = "msg" } })
 vim.opt.showmode = false      -- Mode already shown in lualine
 
 -- Folding: use Tree-sitter consistently across languages and windows

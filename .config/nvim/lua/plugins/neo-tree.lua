@@ -9,6 +9,9 @@ return {
     "nvim-tree/nvim-web-devicons",
   },
   cmd = "Neotree",
+  -- Load after auto-session's VimEnter restore. Loading at startup lets neo-tree's
+  -- directory takeover replace the restored buffer with an empty one.
+  event = "VeryLazy",
   keys = {
     { "<C-n>", "<cmd>Neotree filesystem reveal left<cr>", desc = "File Explorer" },
   },
@@ -21,4 +24,11 @@ return {
       },
     },
   },
+  config = function(_, opts)
+    require("neo-tree").setup(opts)
+    -- Take over the directory from `nvim .` if no session replaced it
+    if vim.fn.isdirectory(vim.api.nvim_buf_get_name(0)) == 1 then
+      require("neo-tree.setup.netrw").hijack()
+    end
+  end,
 }
