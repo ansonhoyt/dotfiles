@@ -23,6 +23,7 @@ python = "latest"
 ruby = "latest"
 ruff = "latest" # Python linter and formatter
 terraform = "latest" # Projects can override the global default
+ty = "latest" # Python type checker and language server
 uv = "latest" # Python packages, projects, and isolated CLI tools
 
 "npm:hunkdiff" = "latest" # `hunk` diff viewer
@@ -74,6 +75,7 @@ generate() {
 # mise itself (the Homebrew package installs its completion).
 generate herdr herdr completion bash
 generate ruff ruff generate-shell-completion bash
+generate ty ty generate-shell-completion bash
 generate uv uv generate-shell-completion bash
 generate uvx uvx --generate-shell-completion bash
 generate hunk hunk completion bash

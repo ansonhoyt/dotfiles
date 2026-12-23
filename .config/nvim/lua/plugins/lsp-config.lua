@@ -12,7 +12,6 @@ return {
         "lua_ls", -- Lua
         "ts_ls", -- TypeScript/JavaScript
         "eslint", -- JavaScript/TypeScript linting
-        "basedpyright", -- Python type checker (community fork of pyright)
         "ruff", -- Python linter + formatter LSP (replaces black, isort, flake8, pylint)
         "jsonls", -- JSON
         "tombi", -- TOML
@@ -62,19 +61,19 @@ return {
         }
       }
 
-      vim.lsp.config.basedpyright = {
+      -- ty: Python type checker, installed by mise (not Mason) so the CLI matches
+      vim.lsp.config.ty = {
         settings = {
-          basedpyright = {
-            analysis = {
-              typeCheckingMode = "basic",  -- "off" | "basic" | "standard" | "strict" | "all"
-              autoSearchPaths = true,
-              useLibraryCodeForTypes = true,
+          ty = {
+            configuration = {
+              -- Infer return types of unannotated functions (off by default)
+              analysis = { ["return-type-inference"] = "always" }
             }
           }
         }
       }
 
-      -- Ruff: linter + formatter. Disable hover so basedpyright handles it.
+      -- Ruff: linter + formatter. Disable hover so ty handles it.
       vim.lsp.config.ruff = {
         on_attach = function(client, _)
           client.server_capabilities.hoverProvider = false
@@ -86,7 +85,7 @@ return {
         capabilities = require('cmp_nvim_lsp').default_capabilities()
       })
 
-      vim.lsp.enable({ 'lua_ls', 'ts_ls', 'ruby_lsp', 'eslint', 'jsonls', 'basedpyright', 'ruff', 'tombi', 'terraformls', 'tflint' })
+      vim.lsp.enable({ 'lua_ls', 'ts_ls', 'ruby_lsp', 'eslint', 'jsonls', 'ty', 'ruff', 'tombi', 'terraformls', 'tflint' })
 
       -- Configure diagnostic display
       vim.diagnostic.config({

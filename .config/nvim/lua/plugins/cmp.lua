@@ -72,7 +72,7 @@ return {
       },
       mapping = mapping,
       sources = cmp.config.sources({
-        { name = 'nvim_lsp' },  -- LSP (pyright, lua_ls, etc)
+        { name = 'nvim_lsp' },  -- LSP (ty, lua_ls, etc)
       }, {
         { name = 'buffer' },    -- Words from current buffer
         { name = 'path' },      -- File system paths
