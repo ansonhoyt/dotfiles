@@ -15,7 +15,7 @@ return {
         "basedpyright", -- Python type checker (community fork of pyright)
         "ruff", -- Python linter + formatter LSP (replaces black, isort, flake8, pylint)
         "jsonls", -- JSON
-        "taplo", -- TOML
+        "tombi", -- TOML
         "terraformls", -- Terraform (HashiCorp terraform-ls)
         "tflint", -- Terraform linting
       }
@@ -86,7 +86,7 @@ return {
         capabilities = require('cmp_nvim_lsp').default_capabilities()
       })
 
-      vim.lsp.enable({ 'lua_ls', 'ts_ls', 'ruby_lsp', 'eslint', 'jsonls', 'basedpyright', 'ruff', 'taplo', 'terraformls', 'tflint' })
+      vim.lsp.enable({ 'lua_ls', 'ts_ls', 'ruby_lsp', 'eslint', 'jsonls', 'basedpyright', 'ruff', 'tombi', 'terraformls', 'tflint' })
 
       -- Configure diagnostic display
       vim.diagnostic.config({
