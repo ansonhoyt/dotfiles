@@ -160,7 +160,6 @@ tap 'docker/tap'
 cask 'docker/tap/sbx', trusted: true
 cask 'docker-desktop' # includes docker, docker-compose CLI, completions
 brew 'lazydocker' # Docker TUI
-tap 'hashicorp/tap'
 cask 'utm'
 cask 'vagrant'
 cask 'virtualbox'
